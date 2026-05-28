@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Guía de Estudio · Derecho Marítimo Colombiano</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+    }
+
+    /* ----- TOKENS (light theme) ----- */
+    :root {
+      --color-background-primary: #ffffff;
+      --color-background-secondary: #f8f9fc;
+      --color-background-tertiary: #f1f3f7;
+      --color-text-primary: #1e2a3e;
+      --color-text-secondary: #4a5b6e;
+      --color-text-tertiary: #7e8b9c;
+      --color-border-secondary: #e2e8f0;
+      --color-border-tertiary: #e9edf2;
+      --color-border-warning: #fed7aa;
+      --color-background-warning: #fff7ed;
+      --color-text-warning: #b45309;
+      --color-border-info: #bdd9ff;
+      --color-background-info: #eff6ff;
+      --color-text-info: #1e4a76;
+      --color-border-success: #bbf7d0;
+      --color-background-success: #f0fdf4;
+      --color-text-success: #166534;
+      --color-border-danger: #fecaca;
+      --color-background-danger: #fef2f2;
+      --color-text-danger: #b91c1c;
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-background-secondary);
+      color: var(--color-text-primary);
+      margin: 0;
+      padding: 24px 20px;
+      line-height: 1.5;
+    }
+
+    /* utility */
+    .app-container {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    /* tabs */
+    .tabs-header {
+      display: flex;
+      border-bottom: 1px solid var(--color-border-tertiary);
+      margin-bottom: 24px;
+      gap: 0;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--color-text-secondary);
+      border-bottom: 2px solid transparent;
+      transition: all 0.1s ease;
+      white-space: nowrap;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+    }
+    .tab-btn.active {
+      color: var(--color-text-primary);
+      border-bottom-color: var(--color-text-primary);
+    }
+    .tab-sub {
+      font-size: 10px;
+      font-weight: normal;
+      color: var(--color-text-tertiary);
+    }
+    .tab-btn.active .tab-sub {
+      color: var(--color-text-secondary);
+    }
+
+    /* cards / containers */
+    .card {
+      background: var(--color-background-primary);
+      border: 0.5px solid var(--color-border-tertiary);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 0 0 12px 0;
+      color: var(--color-text-primary);
+    }
+    .mnemo-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--color-background-warning);
+      border: 0.5px solid var(--color-border-warning);
+      color: var(--color-text-warning);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+    .info-box {
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-top: 12px;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .info-box.warning {
+      background: var(--color-background-warning);
+      border: 0.5px solid var(--color-border-warning);
+      color: var(--color-text-warning);
+    }
+    .info-box.info {
+      background: var(--color-background-info);
+      border: 0.5px solid var(--color-border-info);
+      color: var(--color-text-info);
+    }
+    .info-box.danger {
+      background: var(--color-background-danger);
+      border: 0.5px solid var(--color-border-danger);
+      color: var(--color-text-danger);
+    }
+    .info-box.success {
+      background: var(--color-background-success);
+      border: 0.5px solid var(--color-border-success);
+      color: var(--color-text-success);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin: 10px 0;
+    }
+    th {
+      text-align: left;
+      padding: 8px 8px;
+      background: var(--color-background-secondary);
+      color: var(--color-text-secondary);
+      font-weight: 500;
+      border-bottom: 0.5px solid var(--color-border-tertiary);
+    }
+    td {
+      padding: 8px 8px;
+      color: var(--color-text-primary);
+      border-bottom: 0.5px solid var(--color-border-tertiary);
+      vertical-align: top;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 12px 0;
+    }
+    .mini-card {
+      background: var(--color-background-secondary);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .mini-card-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    ul, .custom-ul {
+      margin: 6px 0;
+      padding-left: 20px;
+    }
+    li {
+      font-size: 12px;
+      margin-bottom: 4px;
+      line-height: 1.45;
+    }
+    .checklist-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .checklist-item input {
+      margin-top: 2px;
+    }
+    .checklist-item span {
+      line-height: 1.45;
+    }
+    .flashcard-panel {
+      cursor: pointer;
+      transition: all 0.1s ease;
+    }
+    .progress-bar-bg {
+      height: 5px;
+      background: var(--color-border-tertiary);
+      border-radius: 6px;
+      margin-top: 14px;
+    }
+    .progress-fill {
+      height: 5px;
+      background: var(--color-text-success);
+      border-radius: 6px;
+      width: 0%;
+      transition: width 0.2s;
+    }
+    button, .fake-button {
+      background: transparent;
+      border: 0.5px solid var(--color-border-secondary);
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--color-text-primary);
+      transition: background 0.1s;
+    }
+    button:hover {
+      background: var(--color-background-secondary);
+    }
+    .flex-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .filter-chip {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      background: transparent;
+      border: 0.5px solid var(--color-border-secondary);
+      cursor: pointer;
+    }
+    .filter-chip.active {
+      background: var(--color-background-secondary);
+      border-color: var(--color-text-tertiary);
+      font-weight: 500;
+    }
+    .badge-known {
+      font-size: 10px;
+      background: var(--color-background-success);
+      color: var(--color-text-success);
+      border-radius: 30px;
+      padding: 2px 8px;
+    }
+    hr {
+      border: none;
+      border-top: 0.5px solid var(--color-border-tertiary);
+      margin: 10px 0;
+    }
+    .small-note {
+      font-size: 11px;
+      color: var(--color-text-tertiary);
+      margin-top: 8px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <div style="margin-bottom: 20px;">
+    <h2 style="font-size: 20px; font-weight: 500; margin: 0 0 4px;">⚓ Guía de Estudio — Derecho Marítimo Colombiano</h2>
+    <p style="font-size: 12px; color: var(--color-text-tertiary); margin: 0;">3 sesiones · 28 flashcards · tablas comparativas · mnemotecnias · checklists</p>
+  </div>
+
+  <div class="tabs-header" id="tabHeaders">
+    <button data-tab="0" class="tab-btn active"><span>Salvamento & OMI</span><span class="tab-sub">Sesión 23 abr</span></button>
+    <button data-tab="1" class="tab-btn"><span>Regulación Portuaria</span><span class="tab-sub">Sesión 7 may</span></button>
+    <button data-tab="2" class="tab-btn"><span>Transporte Marítimo</span><span class="tab-sub">Sesión 21 may</span></button>
+    <button data-tab="3" class="tab-btn"><span>Flashcards</span><span class="tab-sub">28 tarjetas</span></button>
+  </div>
+  <div id="mainContent"></div>
+</div>
+
+<script>
+  // --------------------------------------------------------------
+  // DATA (EXACTLY DEL ARCHIVO)
+  // --------------------------------------------------------------
+  const flashcards = [
+    { cat: "Salvamento", q: "¿Cuándo se tienen derecho a AMBAS partidas (remuneración + compensación especial)?", a: "Solo cuando la compensación especial resulta MAYOR que la remuneración/premio. La norma da a entender que en ese caso se pagan las dos. Estrategia forense: siempre pedir ambas y dejar que el juez decida." },
+    { cat: "Salvamento", q: "¿Cuál es el rango de la compensación especial como porcentaje de los costos del salvador?", a: "Entre el 30% y el 100% de los costos incurridos. La remuneración/premio (ligada al valor de la nave y mercancías) suele ser mucho mayor en el 99% de los casos." },
+    { cat: "Salvamento", q: "¿Qué causó el ingreso de agua en el incidente de caja de mar del caso Serport?", a: "La tripulación retiró el filtro y la válvula sin informar a Serport. Esto generó una succión/presión hacia arriba que desplazó el balón de cierre externo, permitiendo el ingreso súbito de agua." },
+    { cat: "Salvamento", q: "¿Qué es el SMCP y cuál es su flujo operativo?", a: "Standard Marine Communication Phrases (Fraseología Normalizada OMI). Flujo: Emisión de orden SMCP → Read-back (repetición confirmatoria) → Confirmación/corrección → Ejecución → Reporte." },
+    { cat: "Salvamento", q: "¿Qué diferencia hay entre la navegabilidad técnica y la comercial?", a: "Técnica: el buque puede navegar de forma segura (casco, máquinas, documentos, tripulación, seguridad). Comercial: los espacios y equipos del buque son aptos para recibir y preservar la mercancía específica (bodegas, reefer, contenedor)." },
+    { cat: "Regulación", q: "¿Cuáles son los tres atributos constitucionales de los bienes de uso público?", a: "Inalienables (no se pueden vender ni ceder en propiedad), Inembargables (no se pueden embargar), Imprescriptibles (el Estado nunca pierde el dominio por el paso del tiempo). Mnemotecnia: III." },
+    { cat: "Regulación", q: "¿Por qué la Corte Constitucional declaró inexequible 'y así sucesivamente' en los contratos de concesión portuaria?", a: "Porque una de las características esenciales de la concesión es su TEMPORALIDAD. Permitir prórrogas indefinidas la desnaturalizaba, convirtiéndola en una cesión a perpetuidad, contraria a la Constitución." },
+    { cat: "Regulación", q: "¿Cuándo vencen las concesiones portuarias que ya fueron prorrogadas?", a: "En 2031. No es posible una segunda prórroga conforme a la jurisprudencia constitucional. Algunas empresas están realizando movimientos estratégicos para reducir el valor de los activos que revertirán al Estado." },
+    { cat: "Regulación", q: "Reserva de bandera: ¿cuál es la regla para servicios portuarios como el remolque?", a: "Reserva estricta: deben prestarse exclusivamente por naves de bandera colombiana. Excepción: permiso de la autoridad marítima por insuficiencia de la flota nacional, máximo 6+6 meses (nunca más de 1 año)." },
+    { cat: "Regulación", q: "Reserva de bandera: ¿cuál es la regla actual para el dragado?", a: "Apertura total desde ~2011. Dragas de bandera extranjera pueden operar sin límite de tiempo y sin permiso especial por nacionalidad. Siempre se requiere licencia ambiental y plan de disposición de sedimentos." },
+    { cat: "Regulación", q: "Reserva de bandera: ¿cuál es el régimen del cabotaje?", a: "Régimen híbrido. Empresas extranjeras pueden prestar servicios de cabotaje, pero deben tener en su flota al menos UNA nave de bandera colombiana apta para prestar el servicio." },
+    { cat: "Regulación", q: "¿Qué entidad tiene jurisdicción sobre el dragado del río Magdalena y por qué?", a: "Cormagdalena, por mandato constitucional. Su responsabilidad incluye el canal de acceso al puerto de Barranquilla. Los terminales privados dragan sus propias dársenas; DIMAR autoriza canales marítimos; INVIAS actúa en ríos sin jurisdicción DIMAR." },
+    { cat: "Regulación", q: "¿Cuál es el 'doble filo' de la consulta previa?", a: "Positivo: protege a comunidades étnicas vulnerables, garantiza participación y compensación. Negativo: puede paralizarse por años (caso Punta Voladero) o surgir cabildos oportunistas. Caso Serena del Mar: oposición inicial → hoy su hospital atiende al 90% de La Boquilla." },
+    { cat: "Regulación", q: "Escala de multas DIMAR: persona natural vs. persona jurídica", a: "Persona natural: 1–100 SMMLV + posible suspensión o cancelación de licencia. Persona jurídica: 5–1.000 SMMLV. El vacío normativo más crítico: la ley no establece criterios para dosificar la DURACIÓN de la suspensión." },
+    { cat: "Regulación", q: "¿Cuándo es jurídicamente sólido un 'veto portuario' a un piloto y cuándo es impugnable?", a: "Sólido: cuando la sanción está prevista en el reglamento de operaciones aprobado por la Superintendencia de Transporte. Impugnable: si es un veto de facto (no reglamentado), puede atacarse por acción de tutela (vulneración al derecho al trabajo + debido proceso)." },
+    { cat: "Regulación", q: "¿Por qué no basta consultar solo el Decreto 1436 de 1989 para asesorar sobre dragado?", a: "Porque una norma posterior (~2011) modificó ese régimen y liberalizó totalmente el dragado para naves extranjeras. La norma actualizada está compilada en el Decreto 1079 de 2015 (Sector Transporte). Quien solo lee el 89 daría un concepto equivocado." },
+    { cat: "Transporte", q: "¿Cuál es la diferencia fundamental entre liner shipping y tramp shipping?", a: "Liner: rutas e itinerarios fijos, cargadores múltiples, contrato = BL, somete al transportista a convenios compulsorios. Tramp: mercado spot, sin rutas fijas, un cargador ocupa toda la nave, contrato = póliza de fletamento (GENCON/NYPE), rige la autonomía de la voluntad." },
+    { cat: "Transporte", q: "Mnemotecnia F-D-P-S de la navegabilidad técnica", a: "Físico/estructural (casco, máquinas, radar, dique), Documental (certificados estatutarios del estado de bandera + certificados de clase de DNV/LR/ABS/BV), Personal (capitán idóneo, dotación mínima, STCW), Seguridad (SOLAS, ISPS-PBIP, ISM, COLREG)." },
+    { cat: "Transporte", q: "¿Cuál es la diferencia entre un certificado estatutario y uno de clase?", a: "Estatutario: emitido por la autoridad marítima del Estado de bandera (registro oficial). De clase: emitido por sociedades clasificadoras privadas (DNV, LR, ABS, BV) que inspeccionan continuamente. Aseguradores valoran más el de clase; muchos Estados delegan en clasificadoras como 'organizaciones reconocidas'." },
+    { cat: "Transporte", q: "Momento de exigibilidad de la navegabilidad: Haya-Visby vs. Hamburgo", a: "Haya-Bruselas 1924 / Haya-Visby: 'antes y al comienzo del viaje' (la innavegabilidad sobrevenida durante la travesía no genera responsabilidad automática). Hamburgo 1978: 'durante la travesía' (la obligación se extiende durante todo el viaje)." },
+    { cat: "Transporte", q: "¿Qué significa FIO y quién asume la carga/descarga?", a: "Free In and Out: el transportista está LIBRE de cargar y descargar. Ambas operaciones corren por cuenta del dueño de la carga (shipper en origen, consignatario en destino). La naviera solo desplaza la mercancía por vía marítima." },
+    { cat: "Transporte", q: "¿Qué significa LIFO y en qué contexto es típico?", a: "Liner In, Free Out: la naviera carga (Liner In), pero el consignatario se encarga de la descarga en destino (Free Out). Típico cuando el comprador/consignatario tiene operador portuario en destino y negoció un precio que incluye solo el cargue." },
+    { cat: "Transporte", q: "¿Qué es FCL y qué implica la cláusula 'Said to Contain' (STC) en el BL?", a: "FCL (Full Container Load): la naviera entrega el contenedor vacío; el cargador lo llena, cierra y sella. STC: el BL dice 'Said to Contain [descripción del cargador]'. La responsabilidad por veracidad del contenido es del cargador. La naviera no conoce el contenido real; elemento probatorio clave: número de sello/precinto." },
+    { cat: "Transporte", q: "¿Qué es la cláusula Paramount y cuál es su función?", a: "Primera cláusula del BL: establece qué convenio rige el contrato (ej. COGSA 1936 = Reglas de Bruselas 1924 en EE.UU.). Permite al transportista 'importar' su régimen preferido. Su eficacia está limitada por la norma imperativa del país de destino." },
+    { cat: "Transporte", q: "Período de responsabilidad del transportista: Reglas de La Haya vs. Hamburgo", a: "Haya-Bruselas 1924: 'gancho a gancho' (desde que la grúa del barco engancha la mercancía para el cargue hasta que finaliza la descarga). Hamburgo: 'recepción a entrega' (desde que el transportista recibe la carga hasta que la entrega al consignatario en destino)." },
+    { cat: "Transporte", q: "¿Cuál es la regla general sobre la norma aplicable al contrato de transporte marítimo?", a: "La norma del país de DESTINO de la carga. Si esa norma es imperativa, las partes no pueden derogarla aunque el BL establezca otra ley. Solo si el país de destino admite autonomía de la voluntad, se puede pactar un convenio diferente." },
+    { cat: "Transporte", q: "¿Qué es la cláusula Himalaya?", a: "Cláusula del BL que extiende los beneficios y límites de responsabilidad del transportista a terceros que ejecutaron el contrato: estibadores, agentes, empleados. Responde a: '¿quién firmó el contrato de transporte?'. Solo la naviera firmó; la Himalaya protege a quienes actuaron en su nombre." },
+    { cat: "Transporte", q: "Límites de responsabilidad del transportista bajo COGSA y Haya-Visby", a: "COGSA (EE.UU.): ~USD 500 por paquete/bulto. Haya-Visby: el MAYOR entre 666,67 DEG por bulto o 2 DEG/kg de peso bruto. La conversión de DEG a USD depende del tipo de cambio vigente en la fecha de la sentencia o pago." },
+  ];
+
+  const bandTable = [
+    ["Servicios portuarios (remolque)", "Solo bandera colombiana", "Permiso por insuficiencia de flota: 6+6 meses (máx. 1 año)", "PUERTO = CO"],
+    ["Dragado", "Apertura total — bandera extranjera sin restricción", "No requiere permiso. Sí: licencia ambiental + plan disposición de sedimentos", "DRAG = LIBRE"],
+    ["Proyectos GNL (~2016)", "Bandera extranjera habilitada", "Solo por la duración del contrato de concesión del proyecto", "GNL = CONCESIÓN"],
+    ["Cabotaje", "Empresa extranjera puede operar", "Debe tener mínimo 1 nave de bandera colombiana apta", "CABO = 1 CO"],
+  ];
+
+  const dragJurisdiccion = [
+    ["Cormagdalena", "Río Magdalena + canal de acceso a Barranquilla (mandato constitucional)"],
+    ["DIMAR", "Canales marítimos (bahía de Cartagena, etc.) + autorización general de dragados"],
+    ["Terminales portuarios", "Sus propios muelles de atraque y dársenas (tramitado como 'relimpia')"],
+    ["INVIAS", "Ríos navegables sin jurisdicción DIMAR (tratados como vías nacionales fluviales)"],
+  ];
+
+  const fioTable = [
+    ["FIO", "Cargador/shipper", "Pactado (gral. cargador)", "Consignatario", "Naviera solo desplaza — máxima liberación del transportista"],
+    ["FIOS", "Cargador", "Cargador", "Consignatario", "Todo el manejo en puerto a cargo de la carga"],
+    ["FILO", "Cargador", "Pactado", "Naviera (Liner Out)", "Flete incluye descarga; excluye carga"],
+    ["FISLO", "Cargador", "Cargador", "Naviera (Liner Out)", "Libre de carga y estiba; la línea descarga"],
+    ["LIFO", "Naviera (Liner In)", "Transportista o pactado", "Comprador/operador en destino", "Flete incluye carga; excluye descarga"],
+  ];
+
+  const conveniosTable = [
+    ["Haya-Bruselas 1924 / Haya-Visby", "Gancho a gancho", "Antes y al comienzo del viaje", "Mayoría de países (UK, Francia, etc.)"],
+    ["Hamburgo 1978", "Recepción a entrega", "Durante toda la travesía", "Minoría (Chile, algunos africanos)"],
+    ["Rotterdam 2008", "Puerta a puerta (según contrato)", "Durante el viaje", "No en vigor universal"],
+  ];
+
+  // --------------------------------------------------------------
+  // GLOBAL STATE
+  let currentTab = 0;
+  let flashState = {
+    filter: "Todos",
+    idx: 0,
+    flipped: false,
+    knownSet: new Set()
+  };
+  // checklist state defensa DIMAR (6 items)
+  let dimarChecklist = [false, false, false, false, false, false];
+  const checklistItemsText = [
+    "¿Está claramente tipificada la infracción en la normativa vigente?",
+    "¿La duración de la suspensión tiene fundamento normativo expreso?",
+    "¿Se aplicó proporcionalidad frente a la sanción del capitán u otros involucrados?",
+    "¿El veto portuario está previsto en el reglamento aprobado por la Superintendencia?",
+    "¿Procede tutela por vulneración al derecho al trabajo y al debido proceso?",
+    "¿Aplica el principio de non reformatio in pejus si se recurre?"
+  ];
+
+  // helpers
+  function buildTable(head, rows) {
+    let html = '<table><thead><tr>';
+    head.forEach(h => html += `<th>${h}</th>`);
+    html += '</tr></thead><tbody>';
+    rows.forEach(row => {
+      html += '<tr>';
+      row.forEach(cell => html += `<td>${cell}</td>`);
+      html += '</tr>';
+    });
+    html += '</tbody></table>';
+    return html;
+  }
+
+  function buildUl(items) {
+    return `<ul>${items.map(i => `<li>${i}</li>`).join('')}</ul>`;
+  }
+
+  // ---------- RENDER TABS CONTENT (RAW HTML strings + interactive placeholders)
+  function renderSalvamento() {
+    return `
+      <div class="card">
+        <div class="card-title">1. Remuneración / Premio vs. Compensación Especial</div>
+        <div class="mnemo-tag">★ Remuneración siempre | Compensación solo si es mayor → pido AMBAS</div>
+        ${buildTable(["Concepto","Base de cálculo","Rango","Regla"],[["Remuneración / Premio","Valor nave + mercancías + pericia + riesgo + equipos","Variable alta (99% mayor)","Siempre se paga si el salvamento fue exitoso"],["Compensación Especial","Costos del salvador × factor ambiental","30% – 100% de costos","Solo si es mayor que la remuneración"]])}
+        <div class="info-box warning">Ejemplo: nave USD 20M → remuneración alta. Costos del salvador USD 200k → compensación max USD 200k. Estrategia: pedir las dos partidas con justificación cuantitativa.</div>
+        <div class="small-note">Auto-test: ¿Si costos del salvador = USD 300k y premio estimado = USD 250k, cuál pides primero? → compensación especial + alegar superioridad.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">2. Técnica de Caja de Mar — Caso Serport</div>
+        <div class="mnemo-tag">★ Flotador → No comunicar alcance → Succión → Agua → Dique</div>
+        ${buildUl(["Caja de mar: abertura en el casco para entrada de agua de refrigeración de motores.","Cierre a flote: balón/flotador exterior (alternativas rígidas).","Incidente: tripulación retiró filtro sin avisar → succión desplazó el balón → ingreso súbito de agua.","Causa raíz: cambio del alcance sin informar al proveedor del cierre.","Prevención: comunicar todo el alcance; usar cierres rígidos metálicos.","Responsabilidad: todo debe constar por escrito + acta firmada por capitán y proveedor."])}
+      </div>
+      <div class="card">
+        <div class="card-title">3. Inglés Marítimo — OMI 3.17 y SMCP</div>
+        <div class="mnemo-tag">★ A1→C1: de léxico básico a SMCP completo</div>
+        ${buildTable(["Nivel","Competencias","Aplicación a bordo"],[["A1 – A2","Bow, stern, deck; roles básicos","Órdenes simples: Stop, Slow ahead"],["B1","Reportes operativos: draft, trim","Fondeo, amarre, documentos"],["B2","Pilotaje, TSS, distress","Maniobras con fraseología"],["C1","SMCP completo, briefings","Coordinación multinacional"]])}
+        <div class="info-box info"><strong>Flujo SMCP:</strong> Orden → Read-back → Confirmación → Ejecución → Reporte.<br>“Slow ahead.” → “Slow ahead, aye.” → “Confirmed.” → “Engines slow ahead.”</div>
+        <div class="small-note">OMI 3.17 requiere aprobación ministerial / DIMAR para inclusión formal.</div>
+      </div>
+    `;
+  }
+
+  function renderRegulacion() {
+    return `
+      <div class="card">
+        <div class="card-title">1. Bienes de Uso Público y Concesión Portuaria</div>
+        <div class="mnemo-tag">★ III: Inalienables · Inembargables · Imprescriptibles</div>
+        ${buildUl(["Playas y terrenos de bajamar = bienes de uso público de la Nación.","Estado usa la CONCESIÓN PORTUARIA (Ley 1 de 1991).","Plazo original 20 años + única prórroga (fin 2031).","Cláusula de reversión: infraestructura pasa al Estado sin compensación."])}
+        <div class="info-box danger">'y así sucesivamente' INEXEQUIBLE: desnaturaliza la temporalidad de la concesión.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">2. Reserva de Bandera (tabla completa)</div>
+        <div class="mnemo-tag">★ PUERTO=CO · DRAG=LIBRE · CABO=1CO</div>
+        ${buildTable(["Actividad","Regla general","Excepción / Requisito","Clave"], bandTable)}
+        <div class="info-box warning">⚠️ No consultes solo el Decreto 1436/1989 para dragado. Norma actualizada: Decreto 1079/2015.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">3. Jurisdicción del Dragado</div>
+        ${buildTable(["Entidad","Área de jurisdicción"], dragJurisdiccion)}
+        <div class="small-note">Todo dragado = licencia ambiental + plan de disposición de sedimentos.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">4. Conflictos Socio-Territoriales</div>
+        <div class="two-col">
+          <div class="mini-card"><div class="mini-card-title" style="color:#166534">✅ Consulta previa (protección)</div>${buildUl(["Derecho fundamental","Participación y compensación","Caso Serena del Mar: oposición → hoy atiende al 90% de La Boquilla"])}</div>
+          <div class="mini-card"><div class="mini-card-title" style="color:#b91c1c">⚠️ Obstáculo</div>${buildUl(["Paralización por años","Cabildos oportunistas","Caso Punta Voladero: proyecto cancelado (~$60.000M)"])}</div>
+        </div>
+        <div class="grid-2" style="margin-top:12px">
+          <div class="info-box info"><strong>Expropiación</strong><br>El Estado adquiere forzosamente con indemnización justa.</div>
+          <div class="info-box"><strong>Servidumbre</strong><br>Gravamen sobre predio privado para paso o infraestructura.</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">5. Régimen Sancionatorio DIMAR</div>
+        <div class="mnemo-tag">★ MUL-LIC-VETO: Multas · Licencias (sin dosificación) · Veto portuario</div>
+        ${buildTable(["Infractor","Multas (SMMLV)","Sanción a licencia"],[["Persona natural","1 – 100","Suspensión o cancelación ← VACÍO NORMATIVO"],["Persona jurídica","5 – 1.000","N/A"]])}
+        <div class="info-box warning">Caso real: capitán multado 5 SMMLV vs. piloto suspendido 9 meses → alegar vacío de dosificación + proporcionalidad.</div>
+        <div style="margin-top: 12px;"><strong>📋 Checklist de defensa ante sanción DIMAR</strong></div>
+        <div id="dimar-checklist-container"></div>
+      </div>
+    `;
+  }
+
+  function renderTransporte() {
+    return `
+      <div class="card">
+        <div class="card-title">1. Liner vs. Tramp</div>
+        <div class="mnemo-tag">★ LINER = BL + convenios · TRAMP = póliza + autonomía</div>
+        <div class="two-col">
+          <div class="info-box info"><strong>Liner Shipping</strong>${buildUl(["Rutas fijas","Conocimiento de embarque (BL)","Varios cargadores","Haya-Visby / COGSA"])}</div>
+          <div class="info-box"><strong>Tramp Shipping</strong>${buildUl(["Mercado spot","Póliza de fletamento","Un cargador","Autonomía de la voluntad"])}</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">2. Navegabilidad Técnica — F-D-P-S</div>
+        <div class="mnemo-tag">★ Físico · Documental · Personal · Seguridad</div>
+        ${buildTable(["Elemento","Contenido","Norma"],[["Físico","Casco, máquinas, dique","Clasificación continua"],["Documental","Certificados estatutarios + clase","DNV/LR/ABS"],["Personal","Capitán idóneo, dotación","STCW"],["Seguridad","SOLAS, ISPS, ISM","COLREG"]])}
+        <div class="info-box info">Navegabilidad comercial: bodegas aptas para la mercancía específica (reefer, contenedor limpio).</div>
+        <div class="small-note">Haya-Visby: navegabilidad “antes y al comienzo del viaje”. Hamburgo: “durante toda la travesía”.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">3. Obligaciones frente a la mercancía — FIO / FIOS / FILO / LIFO</div>
+        ${buildTable(["Término","Carga","Estiba","Descarga","Comentario"], fioTable)}
+      </div>
+      <div class="card">
+        <div class="card-title">4. Convenios, Cláusula Paramount y Himalaya</div>
+        ${buildTable(["Convenio","Período responsabilidad","Exigibilidad navegabilidad","Adoptantes"], conveniosTable)}
+        ${buildUl(["Cláusula Paramount: establece régimen preferido (ej. COGSA)","Cláusula Himalaya: protege a estibadores/agentes del transportista","Norma del país de DESTINO es imperativa"])}
+      </div>
+      <div class="card">
+        <div class="card-title">5. FCL, STC y límites de responsabilidad</div>
+        <div class="two-col">
+          <div>${buildUl(["FCL: contenedor lleno por cargador","BL 'Said to Contain' → responsabilidad del cargador","Número de sello como prueba"])}</div>
+          <div>${buildUl(["Causales exoneración: vicio propio, embalaje deficiente","Salvamento, actos terroristas"])}</div>
+        </div>
+        ${buildTable(["Régimen","Límite por bulto"],[["COGSA (EE.UU.)","~USD 500 por paquete"],["Haya-Visby","Mayor entre 666,67 DEG/bulto o 2 DEG/kg"],["Hamburgo","Mayor entre 835 DEG/bulto o 2,5 DEG/kg"]])}
+      </div>
+    `;
+  }
+
+  function renderFlashcards() {
+    const filtered = flashState.filter === "Todos" ? flashcards : flashcards.filter(c => c.cat === flashState.filter);
+    const card = filtered[flashState.idx];
+    if (!card) return `<div class="card">No hay tarjetas con este filtro.</div>`;
+    const isKnown = flashState.knownSet.has(card.q);
+    const catColorMap = { Salvamento: "#b45309", Regulación: "#1e4a76", Transporte: "#166534" };
+    const pct = Math.round((flashState.knownSet.size / flashcards.length) * 100);
+    return `
+      <div class="card" style="margin-bottom:12px;">
+        <div class="filter-group" id="flash-filter-group">
+          ${["Todos","Salvamento","Regulación","Transporte"].map(cat => `<button data-filter="${cat}" class="filter-chip ${flashState.filter === cat ? 'active' : ''}">${cat}</button>`).join('')}
+          <span style="margin-left:auto; font-size:12px; color:var(--color-text-tertiary);">${flashState.idx+1}/${filtered.length} · ${flashState.knownSet.size} dominadas</span>
+        </div>
+        <div id="flashcard-clickable" style="background: var(--color-background-primary); border:0.5px solid var(--color-border-secondary); border-radius:16px; padding: 22px 24px; cursor:pointer; position:relative; margin: 12px 0;">
+          <div style="position:absolute; top:12px; left:16px; font-size:11px; font-weight:500; color:${catColorMap[card.cat] || '#7e8b9c'}">${card.cat}</div>
+          <div style="position:absolute; top:12px; right:16px; font-size:10px; color:var(--color-text-tertiary);">${flashState.flipped ? "Respuesta" : "Pregunta"}</div>
+          ${isKnown ? `<div style="position:absolute; top:12px; right:80px;"><span class="badge-known">✓ Dominada</span></div>` : ''}
+          <p style="font-size: ${flashState.flipped ? '13px' : '15px'}; font-weight: ${flashState.flipped ? '400' : '500'}; margin: 20px 0 6px; line-height:1.65;">${flashState.flipped ? card.a : card.q}</p>
+          ${!flashState.flipped ? '<div class="small-note" style="text-align:center; margin-top: 12px;">Toca para ver la respuesta</div>' : ''}
+        </div>
+        <div class="flex-between">
+          <button id="flash-prev">← Anterior</button>
+          <div>
+            ${flashState.flipped && !isKnown ? `<button id="flash-mark-known" style="background:var(--color-background-success);color:#166534;border-color:#bbf7d0;">✓ Ya la sé</button>` : ''}
+            <button id="flash-next" style="margin-left:8px;">Siguiente →</button>
+          </div>
+        </div>
+        <div class="progress-bar-bg"><div class="progress-fill" style="width:${pct}%"></div></div>
+        <div class="flex-between" style="margin-top:6px;"><span class="small-note">28 tarjetas · 3 módulos</span><span class="small-note">${pct}% dominado</span></div>
+      </div>
+    `;
+  }
+
+  // bind dynamic interactions
+  function bindFlashcardEvents() {
+    const container = document.getElementById('mainContent');
+    if (!container) return;
+    const filterBtns = document.querySelectorAll('[data-filter]');
+    filterBtns.forEach(btn => {
+      btn.removeEventListener('click', filterHandler);
+      btn.addEventListener('click', filterHandler);
+    });
+    const clickable = document.getElementById('flashcard-clickable');
+    if (clickable) clickable.onclick = () => { flashState.flipped = !flashState.flipped; renderCurrentTab(); };
+    const prevBtn = document.getElementById('flash-prev');
+    const nextBtn = document.getElementById('flash-next');
+    if (prevBtn) prevBtn.onclick = () => { 
+      const filtered = flashState.filter === "Todos" ? flashcards : flashcards.filter(c => c.cat === flashState.filter);
+      flashState.idx = (flashState.idx - 1 + filtered.length) % filtered.length;
+      flashState.flipped = false;
+      renderCurrentTab();
+    };
+    if (nextBtn) nextBtn.onclick = () => {
+      const filtered = flashState.filter === "Todos" ? flashcards : flashcards.filter(c => c.cat === flashState.filter);
+      flashState.idx = (flashState.idx + 1) % filtered.length;
+      flashState.flipped = false;
+      renderCurrentTab();
+    };
+    const markBtn = document.getElementById('flash-mark-known');
+    if (markBtn) markBtn.onclick = () => {
+      const filtered = flashState.filter === "Todos" ? flashcards : flashcards.filter(c => c.cat === flashState.filter);
+      const card = filtered[flashState.idx];
+      if (card && !flashState.knownSet.has(card.q)) {
+        flashState.knownSet.add(card.q);
+        flashState.flipped = false;
+        const filteredLen = filtered.length;
+        flashState.idx = (flashState.idx + 1) % filteredLen;
+        renderCurrentTab();
+      }
+    };
+    function filterHandler(e) {
+      const filterVal = e.target.getAttribute('data-filter');
+      if (filterVal) {
+        flashState.filter = filterVal;
+        flashState.idx = 0;
+        flashState.flipped = false;
+        renderCurrentTab();
+      }
+    }
+  }
+
+  function bindChecklistEvents() {
+    const container = document.getElementById('dimar-checklist-container');
+    if (!container) return;
+    let html = '';
+    dimarChecklist.forEach((checked, i) => {
+      html += `<label class="checklist-item"><input type="checkbox" data-check-idx="${i}" ${checked ? 'checked' : ''}> <span>${checklistItemsText[i]}</span></label>`;
+    });
+    container.innerHTML = html;
+    document.querySelectorAll('#dimar-checklist-container input[type="checkbox"]').forEach(cb => {
+      cb.addEventListener('change', (e) => {
+        const idx = parseInt(e.target.getAttribute('data-check-idx'));
+        if (!isNaN(idx)) dimarChecklist[idx] = e.target.checked;
+      });
+    });
+  }
+
+  function renderCurrentTab() {
+    const contentDiv = document.getElementById('mainContent');
+    if (!contentDiv) return;
+    let html = '';
+    if (currentTab === 0) html = renderSalvamento();
+    else if (currentTab === 1) html = renderRegulacion();
+    else if (currentTab === 2) html = renderTransporte();
+    else if (currentTab === 3) html = renderFlashcards();
+    contentDiv.innerHTML = html;
+    if (currentTab === 1) bindChecklistEvents();
+    if (currentTab === 3) bindFlashcardEvents();
+  }
+
+  function initTabs() {
+    const tabs = document.querySelectorAll('[data-tab]');
+    tabs.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const tabIdx = parseInt(btn.getAttribute('data-tab'));
+        if (!isNaN(tabIdx)) {
+          currentTab = tabIdx;
+          tabs.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderCurrentTab();
+        }
+      });
+    });
+  }
+
+  renderCurrentTab();
+  initTabs();
+</script>
+</body>
+</html>
